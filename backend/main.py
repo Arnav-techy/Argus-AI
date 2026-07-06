@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from mangum import Mangum
+# pyrefly: ignore [missing-import]
 from routes.scan import router as scan_router
 import uvicorn
 
@@ -43,6 +45,9 @@ else:
 
 # Include routers
 app.include_router(scan_router)
+
+# AWS Lambda entry point used by API Gateway through Mangum.
+handler = Mangum(app, lifespan="off")
 
 @app.get("/")
 async def root():

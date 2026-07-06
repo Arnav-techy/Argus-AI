@@ -30,29 +30,19 @@ const steps = [
 
 const HowItWorksSection = () => {
   return (
-    <section id="how-it-works" className="py-24 relative bg-secondary/20">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-sm font-medium text-primary uppercase tracking-wider">
-            How It Works
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-4 mb-6">
-            From Code to{" "}
-            <span className="text-gradient">Secure</span> in Seconds
+    <section id="how-it-works" className="py-24 relative bg-void-canvas">
+      <div className="container mx-auto px-4 max-w-[1200px] flex flex-col gap-[120px]">
+        {/* Stamped Heading */}
+        <div className="w-full border-b border-almost-white/10 pb-8">
+          <h2 className="text-stamp">
+            HOW IT WORKS
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A streamlined workflow that integrates security into your development process
-            without slowing you down.
-          </p>
-        </motion.div>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          {/* Connecting Line */}
+          <div className="hidden lg:block absolute top-[20px] left-[10%] right-[10%] h-[1px] bg-almost-white/20 z-0" />
+          
           {steps.map((step, index) => (
             <motion.div
               key={step.title}
@@ -60,25 +50,21 @@ const HowItWorksSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="relative text-center"
+              className="relative z-10 flex flex-col items-center lg:items-start"
             >
-              {/* Connector Line */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-16 left-1/2 w-full h-px bg-gradient-to-r from-primary/50 to-transparent" />
-              )}
-
-              <div className="relative z-10">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-card border border-border mb-6 pulse-glow">
-                  <step.icon className="h-8 w-8 text-primary" />
+              {/* Circular Node Marker */}
+              <div className="w-[10px] h-[10px] rounded-full bg-signal-violet mb-8 hidden lg:block ml-8" />
+              
+              <div className="bg-[#423738]/30 rounded-cards p-[40px] w-full flex flex-col items-start text-left h-full">
+                <div className="text-[64px] font-sans font-light text-almost-white/10 leading-none mb-4">
+                  {step.step}
                 </div>
-
-                <div className="text-xs font-bold text-primary mb-2">{step.step}</div>
                 
-                <h3 className="text-lg font-semibold text-foreground mb-3">
+                <h3 className="text-[20px] font-sans text-almost-white font-medium mb-3">
                   {step.title}
                 </h3>
                 
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-[16px] font-sans text-almost-white/70 leading-[1.5]">
                   {step.description}
                 </p>
               </div>

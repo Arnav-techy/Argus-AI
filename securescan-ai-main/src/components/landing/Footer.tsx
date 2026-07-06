@@ -35,21 +35,17 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-card/50">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+    <footer className="bg-void-canvas border-t border-almost-white/10">
+      <div className="container mx-auto px-4 py-20 max-w-[1200px]">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-12 lg:gap-8">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
-            <a href="/" className="flex items-center gap-2 mb-4">
-              <div className="relative">
-                <Shield className="h-8 w-8 text-primary" />
-                <div className="absolute inset-0 blur-md bg-primary/30" />
-              </div>
-              <span className="text-lg font-bold text-foreground">
-                AI Security
+          <div className="col-span-2 md:col-span-1 flex flex-col gap-6">
+            <a href="/" className="flex items-center gap-2">
+              <span className="text-[20px] font-medium font-sans text-almost-white tracking-tight">
+                Argus AI
               </span>
             </a>
-            <p className="text-sm text-muted-foreground mb-6">
+            <p className="text-[14px] text-almost-white/50 font-sans leading-[1.6]">
               Your intelligent security copilot for modern development.
             </p>
             <div className="flex gap-4">
@@ -58,7 +54,7 @@ const Footer = () => {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="p-2 rounded-lg bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+                  className="text-almost-white/50 hover:text-almost-white transition-colors"
                 >
                   <social.icon className="h-5 w-5" />
                 </a>
@@ -69,13 +65,15 @@ const Footer = () => {
           {/* Links */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="font-semibold text-foreground mb-4">{category}</h4>
-              <ul className="space-y-3">
+              <h4 className="font-sans text-[12px] uppercase tracking-[0.07em] text-almost-white font-medium mb-6">
+                {category}
+              </h4>
+              <ul className="space-y-4">
                 {links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                      className="font-sans text-[14px] text-steel hover:text-almost-white transition-colors"
                     >
                       {link.label}
                     </a>
@@ -87,13 +85,15 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} AI Security Copilot. All rights reserved.
+        <div className="mt-20 pt-8 border-t border-almost-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="font-sans text-[14px] text-steel">
+            © {new Date().getFullYear()} Argus AI. All rights reserved.
           </p>
-          <p className="text-sm text-muted-foreground">
-            Made with 🛡️ for developers
-          </p>
+          <div className="flex gap-6">
+            <a href="#" className="font-sans text-[14px] text-steel hover:text-almost-white">
+              Status: All systems operational
+            </a>
+          </div>
         </div>
       </div>
     </footer>

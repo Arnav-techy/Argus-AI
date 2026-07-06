@@ -1,166 +1,59 @@
-@import "@fontsource/space-grotesk/400.css";
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/600.css";
-@import "@fontsource/space-grotesk/700.css";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* AI Security Copilot Design System - Cybersecurity Dark Theme */
-
 @layer base {
   :root {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    /* Colors */
+    --color-near-black: #090909;
+    --color-almost-white: #f7f9fa;
+    --color-soft-white: #f0f0f0;
+    --color-steel: #828384;
+    --color-graphite: #474747;
+    --color-iron: #423738;
+    --color-ash: #6b6b6b;
+    --color-signal-violet: #af50ff;
+    --color-lavender-mist: #e1bdff;
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    /* Surfaces */
+    --surface-void-canvas: #090909;
+    --surface-translucent-panel: #333248b3;
+    --surface-iron-wash: #423738;
+    --surface-violet-bloom: #af50ff;
 
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 180 100% 50%;
-    --primary-foreground: 222 47% 6%;
-
-    --secondary: 222 30% 14%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 222 30% 12%;
-    --muted-foreground: 215 20% 55%;
-
-    --accent: 180 80% 45%;
-    --accent-foreground: 222 47% 6%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
-
-    --success: 142 76% 36%;
-    --success-foreground: 210 40% 98%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 222 47% 6%;
-
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 180 100% 50%;
-
-    --radius: 0.75rem;
-
-    /* Custom Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(180 100% 50%) 0%, hsl(200 100% 50%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 8%) 0%, hsl(222 47% 4%) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsl(180 100% 50% / 0.15) 0%, transparent 70%);
-    --gradient-card: linear-gradient(135deg, hsl(222 30% 12%) 0%, hsl(222 30% 8%) 100%);
-
-    /* Glow Effects */
-    --glow-primary: 0 0 20px hsl(180 100% 50% / 0.3), 0 0 60px hsl(180 100% 50% / 0.15);
-    --glow-accent: 0 0 30px hsl(180 100% 50% / 0.4);
-
-    /* Severity Colors */
-    --severity-critical: 0 72% 51%;
-    --severity-high: 25 95% 53%;
-    --severity-medium: 38 92% 50%;
-    --severity-low: 142 76% 36%;
-    --severity-info: 200 98% 50%;
-
-    --sidebar-background: 222 47% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 180 100% 50%;
-    --sidebar-primary-foreground: 222 47% 6%;
-    --sidebar-accent: 222 30% 14%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 222 30% 18%;
-    --sidebar-ring: 180 100% 50%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    /* Base mappings for Tailwind classes */
+    --background: var(--color-near-black);
+    --foreground: var(--color-almost-white);
+    --border: rgba(247, 249, 250, 0.2);
+    --input: rgba(247, 249, 250, 0.2);
+    --ring: var(--color-signal-violet);
   }
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-near-black);
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    border-color: var(--border);
   }
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  .text-stamp {
+    @apply font-mono uppercase text-soft-white;
+    letter-spacing: 0.6em;
+    word-spacing: 0.5em;
+    font-size: 74px;
+    line-height: 0.9;
   }
 
-  .glow-primary {
-    box-shadow: var(--glow-primary);
-  }
-
-  .glow-accent {
-    box-shadow: var(--glow-accent);
-  }
-
-  .bg-gradient-hero {
-    background: var(--gradient-hero);
-  }
-
-  .bg-gradient-glow {
-    background: var(--gradient-glow);
-  }
-
-  .bg-gradient-card {
-    background: var(--gradient-card);
-  }
-
-  .grid-pattern {
-    background-image: 
-      linear-gradient(hsl(222 30% 18% / 0.4) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(222 30% 18% / 0.4) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .scanning-line {
-    animation: scan 2s ease-in-out infinite;
-  }
-
-  @keyframes scan {
-    0%, 100% {
-      transform: translateY(-100%);
-      opacity: 0;
-    }
-    50% {
-      transform: translateY(100%);
-      opacity: 1;
-    }
-  }
-
-  .pulse-glow {
-    animation: pulseGlow 2s ease-in-out infinite;
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% {
-      box-shadow: 0 0 20px hsl(180 100% 50% / 0.3);
-    }
-    50% {
-      box-shadow: 0 0 40px hsl(180 100% 50% / 0.5);
-    }
-  }
-
-  .float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
+  .glow-violet {
+    box-shadow: 0 0 40px hsl(273 100% 65% / 0.4);
   }
 }

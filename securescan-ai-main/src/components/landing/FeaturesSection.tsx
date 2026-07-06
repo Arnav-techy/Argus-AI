@@ -43,53 +43,42 @@ const features = [
 
 const FeaturesSection = () => {
   return (
-    <section id="features" className="py-24 relative">
-      <div className="absolute inset-0 bg-gradient-glow opacity-50" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-sm font-medium text-primary uppercase tracking-wider">
-            Features
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-4 mb-6">
-            Enterprise-Grade Security,{" "}
-            <span className="text-gradient">Developer-Friendly</span>
+    <section id="features" className="py-24 relative bg-void-canvas">
+      <div className="container mx-auto px-4 max-w-[1200px] flex flex-col gap-[120px]">
+        {/* Stamped Heading */}
+        <div className="w-full border-b border-almost-white/10 pb-8">
+          <h2 className="text-stamp">
+            AI DETECTION
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive security analysis tools designed to integrate seamlessly
-            into your development workflow.
-          </p>
-        </motion.div>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Feature Rows */}
+        <div className="flex flex-col gap-16">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group relative p-6 rounded-xl border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 transition-all duration-300"
+              className="group flex flex-col md:flex-row md:items-start justify-between border-b border-almost-white/10 pb-16 last:border-b-0"
             >
-              {/* Hover Glow */}
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity" />
-              
-              <div className="relative z-10">
-                <div className="inline-flex p-3 rounded-lg bg-primary/10 mb-4">
-                  <feature.icon className="h-6 w-6 text-primary" />
+              {/* Left Side: Title and Action */}
+              <div className="flex flex-col gap-4 md:w-1/3 mb-6 md:mb-0">
+                <div className="flex items-center gap-3">
+                  <feature.icon className="h-6 w-6 text-almost-white/50" />
+                  <h3 className="font-sans text-[24px] text-almost-white font-normal tracking-[-0.01em]">
+                    {feature.title}
+                  </h3>
                 </div>
-                
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {feature.title}
-                </h3>
-                
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <a href="#" className="font-sans text-[20px] text-signal-violet hover:underline flex items-center">
+                  Learn More &rarr;
+                </a>
+              </div>
+              
+              {/* Right Side: Description */}
+              <div className="md:w-1/2">
+                <p className="font-sans text-[18px] text-almost-white/80 font-normal leading-[1.6]">
                   {feature.description}
                 </p>
               </div>

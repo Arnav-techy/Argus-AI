@@ -18,19 +18,14 @@ const Header = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-ash bg-surface-translucent-panel backdrop-blur-[10px]"
     >
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+      <div className="container mx-auto px-4 max-w-[1200px]">
+        <div className="flex h-80 items-center justify-between">
           {/* Logo */}
           <a href="/" className="flex items-center gap-2">
-            <div className="relative">
-              <Shield className="h-8 w-8 text-primary" />
-              <div className="absolute inset-0 blur-md bg-primary/30" />
-            </div>
-            <span className="text-lg font-bold text-foreground">
-             <strong>
-              Argus</strong> <span className="text-primary">AI</span>
+            <span className="text-[20px] font-medium font-sans text-almost-white tracking-tight">
+              Argus AI
             </span>
           </a>
 
@@ -40,7 +35,7 @@ const Header = () => {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                className="text-[12px] uppercase tracking-[0.07em] font-sans text-almost-white hover:text-signal-violet transition-colors"
               >
                 {item.label}
               </a>
@@ -48,19 +43,19 @@ const Header = () => {
           </nav>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Sign In
+          <div className="hidden md:flex items-center gap-4">
+            <Button variant="textLink">
+              Log In
             </Button>
-            <Button variant="hero" size="sm">
-              Get Started
+            <Button variant="default">
+              Book a Demo
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
+            className="md:hidden p-2 text-steel hover:text-almost-white transition-colors"
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -73,25 +68,25 @@ const Header = () => {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden border-t border-border/50 bg-background"
+          className="md:hidden border-t border-ash bg-near-black"
         >
-          <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
+          <nav className="container mx-auto px-4 py-4 flex flex-col gap-4 max-w-[1200px]">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                className="text-[12px] uppercase tracking-[0.07em] font-sans text-almost-white hover:text-signal-violet transition-colors"
               >
                 {item.label}
               </a>
             ))}
-            <div className="flex flex-col gap-2 pt-4 border-t border-border/50">
-              <Button variant="ghost" size="sm">
-                Sign In
+            <div className="flex flex-col gap-4 pt-4 border-t border-ash">
+              <Button variant="textLink">
+                Log In
               </Button>
-              <Button variant="hero" size="sm">
-                Get Started
+              <Button variant="default">
+                Book a Demo
               </Button>
             </div>
           </nav>
